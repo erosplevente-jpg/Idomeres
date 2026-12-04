@@ -117,6 +117,22 @@
 </head>
 <body>
 
+  <div id="revisionBar" style="
+width:100%;
+max-width:420px;
+background:#005a9c;
+color:white;
+padding:8px;
+text-align:center;
+font-size:14px;
+font-weight:bold;
+border-radius:8px;
+margin-bottom:10px;
+">
+Revízió betöltése...
+</div>
+  
+  
   <div class="video-container">
     <video id="video" autoplay playsinline muted></video>
     <canvas id="overlay"></canvas>
@@ -144,6 +160,9 @@
   <canvas id="procCanvas" style="display:none;"></canvas>
 
 <script>
+
+  const APP_REVISION = "v1.1";
+const APP_REVISION_DATE = "2026-12-04";
 
 const video = document.getElementById('video');
 const overlay = document.getElementById('overlay');
@@ -509,7 +528,8 @@ function processFrame(){
  requestAnimationFrame(processFrame);
 
 }
-
+document.getElementById("revisionBar").textContent =
+`Pötty Stopper | ${APP_REVISION} | ${APP_REVISION_DATE}`;
 initCamera();
 
 </script>
