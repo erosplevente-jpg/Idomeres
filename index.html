@@ -191,6 +191,8 @@ let measurements=[];
 let counter=0;
 
 let motionLevel=0;
+  let roiLocked=false;
+let firstCorner=null;
 
 const motionInfo=document.createElement("div");
 motionInfo.style.marginBottom="10px";
@@ -242,7 +244,7 @@ stopThr.oninput=()=>stopVal.textContent=stopThr.value;
 stopDelay.oninput=()=>delayVal.textContent=stopDelay.value;
 
 async function initCamera(){
-
+alert("initCamera lefutott");
  try{
 
   const stream=await navigator.mediaDevices.getUserMedia({
@@ -286,11 +288,11 @@ function getPos(e){
 
 overlay.addEventListener("pointerdown",(e)=>{
 
-   if(roiLocked) return;
+if(window.roiLocked) return;
 
    const p=getPos(e);
 
-   if(!firstCorner){
+   if(!window.firstCorner){
 
       firstCorner=p;
 
@@ -519,8 +521,7 @@ function processFrame(){
 
 }
 
-  let roiLocked=false;
-let firstCorner=null;
+
 
 document.getElementById("redefineBtn").onclick=()=>{
    roiLocked=false;
