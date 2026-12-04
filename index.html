@@ -294,8 +294,18 @@ if(window.roiLocked) return;
 
    if(!window.firstCorner){
 
-      firstCorner=p;
 
+     firstCorner={
+   x:p.x,
+   y:p.y
+};
+
+setTimeout(()=>{
+   armBtn.dataset.ready="1";
+},200);
+
+return;
+     
       roi={
          x:p.x,
          y:p.y,
