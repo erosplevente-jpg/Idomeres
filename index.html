@@ -303,16 +303,24 @@ if(roiLocked) return;
 statusText.textContent=
 "Most kattints a jobb alsó sarokra";
 
+armBtn.dataset.ready="0";
+
 setTimeout(()=>{
    armBtn.dataset.ready="1";
-},200);
+},500);
+
+return;
 
 return;
 
    }else{
-if(armBtn.dataset.ready!=="1") return;
+if(
+   armBtn.dataset.ready!=="1" ||
+   !firstCorner
+) return;
 
-armBtn.dataset.ready="0";
+
+
      
       roi={
          x:Math.min(firstCorner.x,p.x),
@@ -321,7 +329,8 @@ armBtn.dataset.ready="0";
          h:Math.abs(firstCorner.y-p.y)
       };
 
-      firstCorner=null;
+       firstCorner=null;
+    armBtn.dataset.ready="0";
 
       armBtn.disabled=false;
 
