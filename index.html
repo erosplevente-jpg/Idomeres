@@ -155,6 +155,7 @@ const pCtx = procCanvas.getContext('2d',{willReadFrequently:true});
 const timerDisplay = document.getElementById('timerDisplay');
 const statusText = document.getElementById('statusText');
 const armBtn = document.getElementById('armBtn');
+  const historyList = document.getElementById('historyList');
 
 let state="SETUP";
 
@@ -223,27 +224,34 @@ stopDelay.oninput=()=>delayVal.textContent=stopDelay.value;
 
 async function initCamera(){
 
- const stream=await navigator.mediaDevices.getUserMedia({
-  video:{
-   facingMode:{ideal:"environment"},
-   width:{ideal:640},
-   height:{ideal:480}
-  }
- });
+ try{
 
- video.srcObject=stream;
+  const stream=await navigator.mediaDevices.getUserMedia({
+   video:{
+    facingMode:{ideal:"environment"},
+    width:{ideal:640},
+    height:{ideal:480}
+   }
+  });
 
- video.onloadedmetadata=()=>{
+  video.srcObject=stream;
 
-  procCanvas.width=320;
-  procCanvas.height=240;
+  video.onloadedmetadata=()=>{
+   procCanvas.width=320;
+   procCanvas.height=240;
+   overlay.width=320;
+   overlay.height=240;
+   requestAnimationFrame(processFrame);
+  };
 
-  overlay.width=320;
-  overlay.height=240;
+ }catch(err){
 
-  requestAnimationFrame(processFrame);
+  statusText.textContent =
+   "Kamera hiba: " + err.message;
 
- };
+  console.error(err);
+ }
+
 }
 
 function getPos(e){
