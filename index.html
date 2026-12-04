@@ -303,20 +303,14 @@ if(window.roiLocked) return;
 setTimeout(()=>{
    armBtn.dataset.ready="1";
 },200);
+     return;
 
      
-      roi={
-         x:p.x,
-         y:p.y,
-         w:1,
-         h:1
-      };
-
       statusText.textContent=
       "Most kattints a jobb alsó sarokra";
 
    }else{
-
+if(armBtn.dataset.ready!=="1") return; armBtn.dataset.ready="0";
       roi={
          x:Math.min(firstCorner.x,p.x),
          y:Math.min(firstCorner.y,p.y),
