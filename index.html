@@ -288,11 +288,11 @@ function getPos(e){
 
 overlay.addEventListener("pointerdown",(e)=>{
 
-if(window.roiLocked) return;
+if(roiLocked) return;
 
    const p=getPos(e);
 
-   if(!window.firstCorner){
+  if(!firstCorner){
 
 
      firstCorner={
@@ -300,17 +300,20 @@ if(window.roiLocked) return;
    y:p.y
 };
 
+statusText.textContent=
+"Most kattints a jobb alsó sarokra";
+
 setTimeout(()=>{
    armBtn.dataset.ready="1";
 },200);
-     return;
 
-     
-      statusText.textContent=
-      "Most kattints a jobb alsó sarokra";
+return;
 
    }else{
-if(armBtn.dataset.ready!=="1") return; armBtn.dataset.ready="0";
+if(armBtn.dataset.ready!=="1") return;
+
+armBtn.dataset.ready="0";
+     
       roi={
          x:Math.min(firstCorner.x,p.x),
          y:Math.min(firstCorner.y,p.y),
