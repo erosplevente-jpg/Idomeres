@@ -143,6 +143,7 @@ Revízió betöltése...
 
   <div class="controls">
     <button id="armBtn" disabled>START (Élesítés)</button>
+    <button id="redefineBtn">Új négyzet</button>
   </div>
 
   <div class="sliders">
@@ -179,8 +180,7 @@ const armBtn = document.getElementById('armBtn');
 let state="SETUP";
 
 let roi=null;
-let dragging=false;
-let startPoint=null;
+
 
 let referenceFrame=null;
 
@@ -286,45 +286,45 @@ function getPos(e){
 
 overlay.addEventListener("pointerdown",(e)=>{
 
- const p=getPos(e);
+   if(roiLocked) return;
 
- dragging=true;
- startPoint=p;
+   const p=getPos(e);
 
- roi={
-  x:p.x,
-  y:p.y,
-  w:1,
-  h:1
- };
+   if(!firstCorner){
 
+      firstCorner=p;
+
+      roi={
+         x:p.x,
+         y:p.y,
+         w:1,
+         h:1
+      };
+
+      statusText.textContent=
+      "Most kattints a jobb alsó sarokra";
+
+   }else{
+
+      roi={
+         x:Math.min(firstCorner.x,p.x),
+         y:Math.min(firstCorner.y,p.y),
+         w:Math.abs(firstCorner.x-p.x),
+         h:Math.abs(firstCorner.y-p.y)
+      };
+
+      firstCorner=null;
+
+      armBtn.disabled=false;
+
+      statusText.textContent=
+      "Terület kijelölve. Nyomd meg az ÉLESÍTÉS gombot.";
+   }
 });
 
-overlay.addEventListener("pointermove",(e)=>{
 
- if(!dragging) return;
 
- const p=getPos(e);
 
- roi={
-  x:Math.min(startPoint.x,p.x),
-  y:Math.min(startPoint.y,p.y),
-  w:Math.abs(startPoint.x-p.x),
-  h:Math.abs(startPoint.y-p.y)
- };
-
-});
-
-overlay.addEventListener("pointerup",()=>{
-
- dragging=false;
-
- if(roi.w<10 || roi.h<10){
-
-  roi=null;
-  return;
-
- }
 
  armBtn.disabled=false;
 
@@ -334,7 +334,7 @@ overlay.addEventListener("pointerup",()=>{
 });
 
 armBtn.onclick=()=>{
-
+   roiLocked=true;
  if(!roi) return;
 
  state="ARMED";
@@ -528,7 +528,20 @@ function processFrame(){
  requestAnimationFrame(processFrame);
 
 }
-document.getElementById("revisionBar").textContent =
+
+  let roiLocked=false;
+let firstCorner=null;
+
+document.getElementById("redefineBtn").onclick=()=>{
+   roiLocked=false;
+   firstCorner=null;
+   roi=null;
+   armBtn.disabled=true;
+   state="SETUP";
+   statusText.textContent=
+   "1. katt: bal felső sarok, 2. katt: jobb alsó sarok";
+};
+  document.getElementById("revisionBar").textContent =
 `Pötty Stopper | ${APP_REVISION} | ${APP_REVISION_DATE}`;
 initCamera();
 
