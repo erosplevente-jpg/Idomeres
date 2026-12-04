@@ -317,15 +317,13 @@ overlay.addEventListener("pointerdown",(e)=>{
 
       armBtn.disabled=false;
 
-      statusText.textContent=
-      "Terület kijelölve. Nyomd meg az ÉLESÍTÉS gombot.";
-   }
-
-
-
-
+        statusText.textContent=
+        "Terület kijelölve. Nyomd meg az ÉLESÍTÉS gombot.";
+     }
+});
 
 armBtn.onclick=()=>{
+  
    roiLocked=true;
  if(!roi) return;
 
